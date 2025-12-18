@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooper's Favorite Movies</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+	  background-color: #003366;
+	  color: white;
+    }
+    header img {
+      width: 150px;
+      height: 150px;
+    }
+    nav {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      color: white;
+    }
+	h2 {
+		color: #003366
+	}
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    footer {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+    /* Grid styling */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .movie-grid div {
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    /* Panel styling */
+    #sidePanel {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 250px;
+      height: 100%;
+      background: #003366;
+      color: white;
+      padding: 20px;
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    #sidePanel a {
+      color: white;
+      display: block;
+      margin: 10px 0;
+      text-decoration: none;
+    }
+    #openPanelBtn {
+      margin: 20px;
+      background: #003366;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #openPanelBtn:hover {
+      background: #0055aa;
+    }
+    /* Favorites list */
+    #favoritesList li {
+      background: #fff;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /*  New box styles */
+    .intro-box, .favorites-box {
+      background-color: #B0E0E6;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+  </style>
+  <script>
+	
+	function clearFavorites() {
+		localStorage.removeItem("favorites");
+		displayFavorites(); /// refresh the list visually
+	}
+	
+    function openPanel() {
+      document.getElementById("sidePanel").style.left = "0";
+    }
+    function closePanel() {
+      document.getElementById("sidePanel").style.left = "-250px";
+    }
+
+    function addFavorite() {
+      const movie = document.getElementById("newFavorite").value;
+      if (movie) {
+        let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        favorites.push(movie);
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        displayFavorites();
+        document.getElementById("newFavorite").value = "";
+      }
+    }
+
+    function displayFavorites() {
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      const list = document.getElementById("favoritesList");
+      list.innerHTML = "";
+      favorites.forEach(fav => {
+        const li = document.createElement("li");
+        li.textContent = fav;
+        list.appendChild(li);
+      });
+    }
+
+    window.onload = displayFavorites;
+  </script>
+</head>
+<body>
+  <header>
+    <img src="Movie.jpg" alt="Site Logo" />
+    <h1>Welcome to My Favorite Movies</h1>
+  </header>
+
+  <nav>
+    <a href="Index2.html">Home</a>
+    <a href="MovieList.html">Movie List</a>
+    <a href="FeaturedFilm.html">Featured Film</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Form2.html">Feedback Form</a>
+  </nav>
+
+  <!-- Panel -->
+  <div id="sidePanel">
+    <h3>Quick Links</h3>
+    <a href="MovieList.html">Movie List</a>
+    <a href="FeaturedFilm.html">Featured Film</a>
+    <a href="Form2.html">Feedback Form</a>
+    <button onclick="closePanel()">Close</button>
+  </div>
+  <button id="openPanelBtn" onclick="openPanel()">☰ Open Panel</button>
+
+  <main>
+    <!-- ✅ Intro box -->
+    <div class="intro-box">
+      <p>Movies have always been a big part of my life. Whether it's a classic drama or a modern sci-fi thriller, I love exploring different genres and storytelling styles. Movies have always been an escape for me, and a good movie will make you wish you could explore that world.</p>
+      <p>On this site, you'll find a list of my top picks, along with a spotlight on one movie that really stands out. Enjoy browsing and maybe you'll find a new favorite too!</p>
+    </div>
+
+    <!-- ✅ Favorites box -->
+    <div class="favorites-box">
+      <h2>Your Favorite Movies</h2>
+      <input type="text" id="newFavorite" placeholder="Enter a movie..." />
+      <button onclick="addFavorite()">Save Favorite</button>
+	  <button onclick="clearFavorites()">Clear Favorites</button>
+      <ul id="favoritesList"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Cooper Garofalo. All rights reserved.</p>
+    <p>Contact: cooper.garofalo@example.com</p>
+  </footer>
+</body>
+</html>

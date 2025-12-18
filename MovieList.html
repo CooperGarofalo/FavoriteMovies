@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Movie List</title>
+  <link rel="stylesheet" href="your-style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+	header {
+		background-color: #003366;
+		color: white;
+		padding: 20px;
+		text-align: center;
+	}
+	header h1 {
+		font-size: 2em;
+		margin-bottom: 10px;
+	}
+	nav a {
+	  color: white;
+	  text-decoration: none;
+	  margin: 0 10px;
+	  font-weight: bold;
+	  transition: color 0.3s ease;
+	}
+
+	nav a:hover {
+	  color: #FFD700; /* Bright yellow */
+	}
+    .movie-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 20px;
+    }
+	.movie-list li {
+	      display: flex;
+	      align-items: flex-start;
+	      margin-bottom: 20px;
+	      padding: 15px;
+	      border-radius: 10px;
+	      background-color: #B0E0E6; /* ✅ Powder Blue background */
+	      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+	    }
+    .movie-list img {
+      width: 120px;
+      height: auto;
+      margin-right: 15px;
+      border-radius: 4px;
+    }
+    .movie-details h2 {
+      margin: 0;
+      font-size: 1.2em;
+    }
+    .movie-details p {
+      margin: 5px 0;
+    }
+	footer {
+		background-color: #222;
+		color: white;
+		text-align: center;
+		padding: 15px;
+		margin-top: 40px;
+	}
+	
+	#backToTopBtn {
+	  position: fixed;        /* stays visible */
+	  bottom: 20px;           /* distance from bottom */
+	  right: 20px;            /* distance from right */
+	  background-color: #003366;
+	  color: white;
+	  border: none;
+	  padding: 10px 15px;
+	  border-radius: 5px;
+	  cursor: pointer;
+	  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+	  font-weight: bold;
+	}
+
+	#backToTopBtn:hover {
+	  background-color: #0055aa;
+	}
+	
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Movie List</h1>
+    <nav>
+      <a href="Index2.html">Home</a>
+    </nav>
+  </header>
+  
+  <script>
+	function scrollToTop() {
+	  window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+	</script>
+
+  <main>
+    <ul class="movie-list">
+
+      <li>
+        <img src="inception.jpg" alt="Inception Poster">
+        <div class="movie-details">
+          <h2>Inception (2010)</h2>
+          <p><strong>Genre:</strong> Sci-Fi, Thriller</p>
+          <p><strong>Rating:</strong> PG-13, IMDb 8.8/10</p>
+          <p>A thief enters dreams to steal secrets and is tasked with planting an idea in someone’s mind.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="darkknight.jpg" alt="The Dark Knight Poster">
+        <div class="movie-details">
+          <h2>The Dark Knight (2008)</h2>
+          <p><strong>Genre:</strong> Action, Crime, Drama</p>
+          <p><strong>Rating:</strong> PG-13, IMDb 9.1/10</p>
+          <p>Batman faces chaos unleashed by the Joker in Gotham City.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="interstellar.jpg" alt="Interstellar Poster">
+        <div class="movie-details">
+          <h2>Interstellar (2014)</h2>
+          <p><strong>Genre:</strong> Sci-Fi, Adventure, Drama</p>
+          <p><strong>Rating:</strong> PG-13, IMDb 8.6/10</p>
+          <p>A former pilot journeys through a wormhole to save humanity.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="pulpfiction.jpg" alt="Pulp Fiction Poster">
+        <div class="movie-details">
+          <h2>Pulp Fiction (1994)</h2>
+          <p><strong>Genre:</strong> Crime, Drama</p>
+          <p><strong>Rating:</strong> R, IMDb 8.8/10</p>
+          <p>Interwoven tales of crime and redemption in Los Angeles.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="jaws.jpg" alt="Jaws Poster">
+        <div class="movie-details">
+          <h2>Jaws (1975)</h2>
+          <p><strong>Genre:</strong> Thriller, Horror</p>
+          <p><strong>Rating:</strong> PG, IMDb 8.1/10</p>
+          <p>A great white shark terrorizes a beach town, forcing a deadly hunt.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="parasite.jpg" alt="Parasite Poster">
+        <div class="movie-details">
+          <h2>Parasite (2019)</h2>
+          <p><strong>Genre:</strong> Dark Comedy, Thriller, Drama</p>
+          <p><strong>Rating:</strong> R, IMDb 8.5/10</p>
+          <p>A poor family infiltrates a wealthy household, leading to shocking consequences.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="matrix.jpg" alt="The Matrix Poster">
+        <div class="movie-details">
+          <h2>The Matrix (1999)</h2>
+          <p><strong>Genre:</strong> Sci-Fi, Action</p>
+          <p><strong>Rating:</strong> R, IMDb 8.7/10</p>
+          <p>A hacker discovers reality is a simulation controlled by machines.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="forrestgump.jpg" alt="Forrest Gump Poster">
+        <div class="movie-details">
+          <h2>Forrest Gump (1994)</h2>
+          <p><strong>Genre:</strong> Drama, Romance</p>
+          <p><strong>Rating:</strong> PG-13, IMDb 8.8/10</p>
+          <p>A simple man unwittingly influences major historical events while pursuing love.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="godfather.jpg" alt="The Godfather Poster">
+        <div class="movie-details">
+          <h2>The Godfather (1972)</h2>
+          <p><strong>Genre:</strong> Crime, Drama</p>
+          <p><strong>Rating:</strong> R, IMDb 9.2/10</p>
+          <p>The aging patriarch of a mafia family hands control to his reluctant son.</p>
+        </div>
+      </li>
+
+      <li>
+        <img src="everything.jpg" alt="Everything Everywhere All at Once Poster">
+        <div class="movie-details">
+          <h2>Everything Everywhere All at Once (2022)</h2>
+          <p><strong>Genre:</strong> Sci-Fi, Action, Comedy, Drama</p>
+          <p><strong>Rating:</strong> R, IMDb 7.7/10</p>
+          <p>A laundromat owner discovers the multiverse and must save existence while reconnecting with her daughter.</p>
+        </div>
+      </li>
+	  
+	  <li>
+	    <img src="shawshank.jpg" alt="The Shawshank Redemption Poster">
+	    <div class="movie-details">
+	      <h2>The Shawshank Redemption (1994)</h2>
+	      <p><strong>Genre:</strong> Drama</p>
+	      <p><strong>Rating:</strong> R, IMDb 9.3/10</p>
+	      <p>Two imprisoned men bond over years, finding solace and eventual redemption.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="fightclub.jpg" alt="Fight Club Poster">
+	    <div class="movie-details">
+	      <h2>Fight Club (1999)</h2>
+	      <p><strong>Genre:</strong> Drama, Thriller</p>
+	      <p><strong>Rating:</strong> R, IMDb 8.8/10</p>
+	      <p>An insomniac office worker forms an underground fight club with a soap maker.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="goodfellas.jpg" alt="Goodfellas Poster">
+	    <div class="movie-details">
+	      <h2>Goodfellas (1990)</h2>
+	      <p><strong>Genre:</strong> Crime, Drama</p>
+	      <p><strong>Rating:</strong> R, IMDb 8.7/10</p>
+	      <p>The rise and fall of a mob associate in New York City.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="lordoftherings.jpg" alt="The Lord of the Rings Poster">
+	    <div class="movie-details">
+	      <h2>The Lord of the Rings: The Fellowship of the Ring (2001)</h2>
+	      <p><strong>Genre:</strong> Fantasy, Adventure</p>
+	      <p><strong>Rating:</strong> PG-13, IMDb 8.8/10</p>
+	      <p>A hobbit embarks on a quest to destroy a powerful ring.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="starwars.jpg" alt="Star Wars Poster">
+	    <div class="movie-details">
+	      <h2>Star Wars: A New Hope (1977)</h2>
+	      <p><strong>Genre:</strong> Sci-Fi, Adventure</p>
+	      <p><strong>Rating:</strong> PG, IMDb 8.6/10</p>
+	      <p>Luke Skywalker joins the Rebel Alliance to fight the Empire.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="avengers.jpg" alt="Avengers Poster">
+	    <div class="movie-details">
+	      <h2>The Avengers (2012)</h2>
+	      <p><strong>Genre:</strong> Action, Sci-Fi</p>
+	      <p><strong>Rating:</strong> PG-13, IMDb 8.0/10</p>
+	      <p>Earth’s mightiest heroes unite to stop Loki and his army.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="blackpanther.jpg" alt="Black Panther Poster">
+	    <div class="movie-details">
+	      <h2>Black Panther (2018)</h2>
+	      <p><strong>Genre:</strong> Action, Adventure</p>
+	      <p><strong>Rating:</strong> PG-13, IMDb 7.3/10</p>
+	      <p>T’Challa returns to Wakanda to claim his throne as king.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="joker.jpg" alt="Joker Poster">
+	    <div class="movie-details">
+	      <h2>Joker (2019)</h2>
+	      <p><strong>Genre:</strong> Drama, Thriller</p>
+	      <p><strong>Rating:</strong> R, IMDb 8.4/10</p>
+	      <p>A failed comedian descends into madness and becomes Gotham’s Joker.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="titanic.jpg" alt="Titanic Poster">
+	    <div class="movie-details">
+	      <h2>Titanic (1997)</h2>
+	      <p><strong>Genre:</strong> Romance, Drama</p>
+	      <p><strong>Rating:</strong> PG-13, IMDb 7.9/10</p>
+	      <p>A romance blossoms aboard the doomed RMS Titanic.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="gladiator.jpg" alt="Gladiator Poster">
+	    <div class="movie-details">
+	      <h2>Gladiator (2000)</h2>
+	      <p><strong>Genre:</strong> Action, Drama</p>
+	      <p><strong>Rating:</strong> R, IMDb 8.5/10</p>
+	      <p>A betrayed Roman general seeks revenge as a gladiator.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="schindler.jpg" alt="Schindler's List Poster">
+	    <div class="movie-details">
+	      <h2>Schindler’s List (1993)</h2>
+	      <p><strong>Genre:</strong> Biography, Drama</p>
+	      <p><strong>Rating:</strong> R, IMDb 9.0/10</p>
+	      <p>A businessman saves hundreds of Jews during the Holocaust.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="casablanca.jpg" alt="Casablanca Poster">
+	    <div class="movie-details">
+	      <h2>Casablanca (1942)</h2>
+	      <p><strong>Genre:</strong> Romance, Drama</p>
+	      <p><strong>Rating:</strong> PG, IMDb 8.5/10</p>
+	      <p>A nightclub owner faces love and sacrifice during WWII.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="rocky.jpg" alt="Rocky Poster">
+	    <div class="movie-details">
+	      <h2>Rocky (1976)</h2>
+	      <p><strong>Genre:</strong> Drama, Sport</p>
+	      <p><strong>Rating:</strong> PG, IMDb 8.1/10</p>
+	      <p>A small-time boxer gets a shot at the heavyweight championship.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="toyStory.jpg" alt="Toy Story Poster">
+	    <div class="movie-details">
+	      <h2>Toy Story (1995)</h2>
+	      <p><strong>Genre:</strong> Animation, Adventure</p>
+	      <p><strong>Rating:</strong> G, IMDb 8.3/10</p>
+	      <p>Toys come to life when humans aren’t around, led by Woody and Buzz.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="lionking.jpg" alt="The Lion King Poster">
+	    <div class="movie-details">
+	      <h2>The Lion King (1994)</h2>
+	      <p><strong>Genre:</strong> Animation, Drama</p>
+	      <p><strong>Rating:</strong> G, IMDb 8.5/10</p>
+	      <p>Simba must embrace his destiny as king of the Pride Lands.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="frozen.jpg" alt="Frozen Poster">
+	    <div class="movie-details">
+	      <h2>Frozen (2013)</h2>
+	      <p><strong>Genre:</strong> Animation, Musical</p>
+	      <p><strong>Rating:</strong> PG, IMDb 7.4/10</p>
+	      <p>Two sisters discover the power of love and magic in Arendelle.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="up.jpg" alt="Up Poster">
+	    <div class="movie-details">
+	      <h2>Up (2009)</h2>
+	      <p><strong>Genre:</strong> Animation, Adventure</p>
+	      <p><strong>Rating:</strong> PG, IMDb 8.3/10</p>
+	      <p>An elderly man and a boy scout embark on a balloon-powered journey.</p>
+	    </div>
+	  </li>
+
+	  <li>
+	    <img src="coco.jpg" alt="Coco Poster">
+	    <div class="movie-details">
+	      <h2>Coco (2017)</h2>
+	      <p><strong>Genre:</strong> Animation, Family</p>
+	      <p><strong>Rating:</strong> PG, IMDb 8.4/10</p>
+	      <p>A boy journeys to the Land of the Dead to discover his family’s legacy.</p>
+	    </div>
+	  </li>
+
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Favorite Movies</p>
+  </footer>
+  
+  <button id="backToTopBtn" onclick="scrollToTop()">⬆ Back to Top</button>
+  
+</body>
+</html>
